@@ -57,8 +57,15 @@ class Dodge:
 
 func _ready() -> void:
 	weapon_tier = maxi(upgrade_tiers.find(shot_pattern), 0)
+	apply_upgrades()
 
-
+func apply_upgrades() -> void:
+	var pattern_level: int = Globals.upgrade_level(&"bullet_pattern")
+	print("apply_upgrades level=", pattern_level, " tiers=", upgrade_tiers.size())
+	if pattern_level > 0 and not upgrade_tiers.is_empty():
+		var index := mini(pattern_level, upgrade_tiers.size() - 1)
+		print("switching to tier ", index, ": ", upgrade_tiers[index])
+		set_shot_pattern(upgrade_tiers[index])
 func _physics_process(delta: float) -> void:
 	check_powerups(delta)
 	move(delta)
@@ -122,7 +129,7 @@ func move_default(delta: float) -> void:
 	if snap_to_tenths(axis) == -snap_to_tenths(velocity.normalized()):
 		current_acceleration = ACCELERATION - FRICTION
 	velocity += axis * current_acceleration * delta
-	velocity = velocity.limit_length(MAX_SPEED) if not Input.is_action_pressed("DebugStop") else Vector2.ZERO
+	velocity = velocity.limit_length(MAX_SPEED * Globals.move_speed_mult()) if not Input.is_action_pressed("DebugStop") else Vector2.ZERO
 
 
 func check_powerups(delta: float) -> void:

@@ -52,12 +52,13 @@ offset_transform_position = Vector2(0, 19)
 theme_override_constants/side_margin = 22
 theme_override_constants/tab_separation = 98
 theme_override_styles/panel = SubResource("StyleBoxEmpty_25c34")
-current_tab = 0
+current_tab = 1
 tab_0/title = "Moves "
 script = ExtResource("5_hb3bf")
 back_button = NodePath("../CloseButton")
 
 [node name="Moves" type="HBoxContainer" parent="CanvasLayer/TabContainer" unique_id=933629222]
+visible = false
 layout_mode = 2
 alignment = 1
 metadata/_tab_index = 0
@@ -75,7 +76,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="power" type="HBoxContainer" parent="CanvasLayer/TabContainer" unique_id=234803408]
-visible = false
 layout_mode = 2
 alignment = 1
 metadata/_tab_index = 1
@@ -93,22 +93,11 @@ size_flags_vertical = 3
 theme_override_constants/separation = 9
 
 [node name="Damage" parent="CanvasLayer/TabContainer/power/ScrollContainer/ItemList" unique_id=1044791154 instance=ExtResource("7_7edsc")]
-custom_minimum_size = Vector2(208, 64)
 layout_mode = 2
-id = &"damage"
-title = "Damage"
-
-[node name="Movement" parent="CanvasLayer/TabContainer/power/ScrollContainer/ItemList" unique_id=1443478798 instance=ExtResource("7_7edsc")]
-custom_minimum_size = Vector2(208, 64)
-layout_mode = 2
-id = &"movement"
-title = "Movement"
-
-[node name="Bullet Speed" parent="CanvasLayer/TabContainer/power/ScrollContainer/ItemList" unique_id=1527892639 instance=ExtResource("7_7edsc")]
-custom_minimum_size = Vector2(208, 64)
-layout_mode = 2
-id = &"bulletspeed"
-title = "Bullet Speed"
+id = &"bullet_pattern"
+title = "Bullets"
+base_cost = 20
+cost_step = 30
 
 [node name="CloseButton" type="Button" parent="CanvasLayer" unique_id=247308969]
 offset_left = 210.0

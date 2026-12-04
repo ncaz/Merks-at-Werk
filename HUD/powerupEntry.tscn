@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://qko44uo3r85" path="res://HUD/powerup_entry.gd" id="1_33ert"]
 [ext_resource type="Texture2D" uid="uid://1b77po81wg4d" path="res://HUD/assets/ui_container2.png" id="1_f76je"]
+[ext_resource type="Script" uid="uid://bgq6rfty4cq1a" path="res://HUD/buy_button.gd" id="3_7mfdw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnusm"]
 bg_color = Color(0.217, 0.30123335, 0.35, 1)
 
 [node name="Control" type="Control" unique_id=1044791154]
+custom_minimum_size = Vector2(208, 64)
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_33ert")
@@ -33,53 +35,29 @@ vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1026483191]
 layout_mode = 0
-offset_left = 14.0
+offset_left = 28.0
 offset_top = 26.0
-offset_right = 193.0
+offset_right = 176.0
 offset_bottom = 47.0
-theme_override_constants/separation = 11
+theme_override_constants/separation = 48
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer" unique_id=1478828781]
 custom_minimum_size = Vector2(24, 24)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
-color = Color(1, 1, 1, 0.24313726)
+color = Color(1, 1, 1, 0.078431375)
 
 [node name="ColorRect2" type="ColorRect" parent="HBoxContainer" unique_id=828207800]
 custom_minimum_size = Vector2(24, 24)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
-color = Color(1, 1, 1, 0.24313726)
+color = Color(1, 1, 1, 0.08235294)
 
 [node name="ColorRect3" type="ColorRect" parent="HBoxContainer" unique_id=77305722]
 custom_minimum_size = Vector2(24, 24)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
-color = Color(1, 1, 1, 0.24313726)
-
-[node name="ColorRect4" type="ColorRect" parent="HBoxContainer" unique_id=1633009092]
-custom_minimum_size = Vector2(24, 24)
-custom_maximum_size = Vector2(16, 16)
-layout_mode = 2
-color = Color(1, 1, 1, 0.24313726)
-
-[node name="ColorRect5" type="ColorRect" parent="HBoxContainer" unique_id=931484447]
-custom_minimum_size = Vector2(24, 24)
-custom_maximum_size = Vector2(16, 16)
-layout_mode = 2
-color = Color(1, 1, 1, 0.24313726)
-
-[node name="ColorRect6" type="ColorRect" parent="HBoxContainer" unique_id=1067468431]
-custom_minimum_size = Vector2(24, 24)
-custom_maximum_size = Vector2(16, 16)
-layout_mode = 2
-color = Color(1, 1, 1, 0.24313726)
-
-[node name="ColorRect7" type="ColorRect" parent="HBoxContainer" unique_id=1195594519]
-custom_minimum_size = Vector2(24, 24)
-custom_maximum_size = Vector2(16, 16)
-layout_mode = 2
-color = Color(1, 1, 1, 0.24313726)
+color = Color(1, 1, 1, 0.10980392)
 
 [node name="CostLabel" type="Label" parent="." unique_id=547717146]
 layout_mode = 0
@@ -100,3 +78,5 @@ offset_right = 123.0
 offset_bottom = 58.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnusm")
 text = "BUY"
+script = ExtResource("3_7mfdw")
+hit_offset = Vector2(0, 15)
