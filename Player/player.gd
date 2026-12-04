@@ -37,7 +37,7 @@ var bomb_radius: int = 500
 const flying_friend = preload("res://Powerups/flying_friend.tscn")
 var is_above_level: bool = false
 
-signal flash_job
+signal screen_flash
 
 class Dodge:
 	var remaining_duration: float
@@ -135,16 +135,17 @@ func move_default(delta: float):
 func check_powerups():
 	if get_bomb_pressed():
 		for enemy in get_tree().get_nodes_in_group("enemies"):
-			if enemy.global_position.distance_to(global_position) < bomb_radius:
+			if Globals.wrapped_displacement(enemy.global_position, global_position).length() < bomb_radius:
 				if "spin_out" in enemy:
 					enemy.spin_out()
-					flash_job.emit()
+					screen_flash.emit()
 	if Input.is_action_just_pressed("Friendship"):
 		fly_above_level()
 		return
 		var friend = flying_friend.instantiate()
 		friend.global_position = global_position
 		get_parent().add_child(friend)
+
 
 func rotate_default(_delta: float):
 	rotation_degrees = rad_to_deg(atan2(axis.y, axis.x))
@@ -153,8 +154,10 @@ func rotate_default(_delta: float):
 func get_dodge_pressed() -> bool:
 	return Input.is_action_pressed("Dodge")
 
+
 func get_bomb_pressed() -> bool:
 	return Input.is_action_just_pressed("Bomb")
+
 
 func get_input_axis():
 	return Vector2(Input.get_axis("Left", "Right"), Input.get_axis("Up", "Down"))
@@ -212,10 +215,12 @@ func set_shot_pattern(pattern: ShotPattern) -> void:
 		weapon_tier = tier
 	weapon_changed.emit(pattern)
 
+
 #added for the resource management
 func set_back_shot_pattern(pattern: ShotPattern) -> void:
 	back_shot_pattern = pattern
 	weapon_changed.emit(pattern)
+
 
 func start_exit() -> void:
 	exiting = true
@@ -246,6 +251,7 @@ func hit(damage):
 	if health <= 0:
 		explode()
 
+
 func explode():
 	# Play animation
 	pass
@@ -256,15 +262,18 @@ func debug_action():
 	if Input.is_action_just_pressed("Debug"):
 		print("player gp=", global_position, ", local gp =", position)
 
-func snap_to_tenths(vector: Vector2):
 
+func snap_to_tenths(vector: Vector2):
 	return vector.snapped(Vector2(0.1, 0.1))
+
+
 func move_bullet_hell(delta: float) -> void:
 	dodge = null
 	axis = Vector2.UP                     
 	var input : Vector2 = get_input_axis()
 	velocity = input.normalized() * speed  
 	rotate_default(delta)                 
+
 
 func fly_above_level():
 	$HitBox.disabled = true
@@ -273,6 +282,7 @@ func fly_above_level():
 	tween.set_parallel(true)
 	tween.tween_property(self, "scale", Vector2(5.0, 5.0), 1.0)
 	$HangAboveTimer.start()
+
 
 func _on_hang_above_timer_timeout() -> void:
 	var tween = get_tree().create_tween()

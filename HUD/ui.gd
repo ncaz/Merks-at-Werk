@@ -27,10 +27,10 @@ func resume_game():
 	StackManager.close_top()
 
 
-func flash_job():
-	if $"Flash Job/AnimationPlayer".is_playing():
-		$"Flash Job/AnimationPlayer".stop()
-	$"Flash Job/AnimationPlayer".play("Flash Job")
+func screen_flash():
+	if $"ScreenFlash/AnimationPlayer".is_playing():
+		$"ScreenFlash/AnimationPlayer".stop()
+	$"ScreenFlash/AnimationPlayer".play("Screen Flash")
 
 
 func flash_warning():

@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bn8rbrujd2od" path="res://HUD/menus/pause_menu.tscn" id="3_ewxn7"]
 [ext_resource type="Texture2D" uid="uid://c8s3pu0shgf4b" path="res://HUD/assets/mechnews.png" id="4_cmj1r"]
 [ext_resource type="Texture2D" uid="uid://d0cgxkc0bldoy" path="res://HUD/assets/triangle.png" id="5_8mrxo"]
-[ext_resource type="Texture2D" uid="uid://biqel4a582bp0" path="res://job.png" id="6_pcneq"]
 [ext_resource type="AudioStream" uid="uid://ukf0xodrjve2" path="res://explosion.wav" id="7_vgrgu"]
 [ext_resource type="Shader" uid="uid://hdi0vv2i8cqi" path="res://HUD/ui.tres" id="8_v11f2"]
 [ext_resource type="Texture2D" uid="uid://c0f0ac2qkl585" path="res://HUD/assets/warning.png" id="9_8j7r1"]
@@ -32,13 +31,40 @@ font_color = Color(1, 0, 0, 1)
 font = ExtResource("2_ewxn7")
 font_color = Color(1, 0, 0.016666412, 1)
 
+[sub_resource type="Animation" id="Animation_yu8mg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FlashTexture:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FlashTexture:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_mi5n8"]
 resource_name = "Flash Job"
 length = 3.0000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("JobFlash:visible")
+tracks/0/path = NodePath("FlashTexture:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -50,7 +76,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("JobFlash:modulate")
+tracks/1/path = NodePath("FlashTexture:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -75,37 +101,10 @@ tracks/2/keys = {
 }
 tracks/2/use_blend = true
 
-[sub_resource type="Animation" id="Animation_yu8mg"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("JobFlash:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("JobFlash:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v11f2"]
 _data = {
-&"Flash Job": SubResource("Animation_mi5n8"),
-&"RESET": SubResource("Animation_yu8mg")
+&"RESET": SubResource("Animation_yu8mg"),
+&"Screen Flash": SubResource("Animation_mi5n8")
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vgrgu"]
@@ -414,7 +413,7 @@ offset_right = 40.0
 offset_bottom = 13.0
 text = "Time: "
 
-[node name="Flash Job" type="Control" parent="." unique_id=1662448521]
+[node name="ScreenFlash" type="Control" parent="." unique_id=1662448521]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -422,7 +421,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="JobFlash" type="TextureRect" parent="Flash Job" unique_id=1585810209]
+[node name="FlashTexture" type="ColorRect" parent="ScreenFlash" unique_id=668986810]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -430,12 +429,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("6_pcneq")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Flash Job" unique_id=753204797]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenFlash" unique_id=753204797]
 libraries/ = SubResource("AnimationLibrary_v11f2")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Flash Job" unique_id=1561238675]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="ScreenFlash" unique_id=1561238675]
 volume_db = 10.0
 
 [node name="Warning Symbol" type="Control" parent="." unique_id=817825337]

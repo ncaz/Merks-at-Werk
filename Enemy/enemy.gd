@@ -5,6 +5,12 @@ extends CharacterBody2D
 
 @export var axis = Vector2.ZERO
 
+const AMMUNITION = 1
+const MECHA = 2
+
+@export_flags("ammunition", "mecha") var type: int =  0
+
+@export_category("Stats")
 @export var health = 1
 @export var speed: float = 0.0
 
@@ -66,7 +72,8 @@ func _physics_process(delta: float) -> void:
 				rotation = rotate_toward(rotation, target_angle, rot_speed * delta)
 				axis = to_player.normalized()
 		if axis != Vector2.ZERO:
-			velocity = speed * axis
+			if !spinning_out:
+				velocity = speed * axis
 			
 		var collision = move_and_collide(velocity * delta)
 		if collision:
@@ -100,7 +107,7 @@ func explode():
 	explosion.global_position = global_position
 	get_tree().current_scene.add_child(explosion)
 	queue_free()
-	
+
 func get_sprite():
 	return $Sprite
 	
@@ -111,16 +118,20 @@ func _on_despawn_timer_timeout() -> void:
 	explode()
 	
 func spin_out():
+	if type != MECHA:
+		explode()
 	if !spinning_out:
 		spinning_out = true
 		max_speed *= 2
 		speed = max_speed
-		
-		$SpinoutTimer.wait_time = randf_range(3.0, 5.5)
+		set_collision_layer_value(3, false) # Remove from enemy layer
+		$SpinoutTimer.wait_time = randf_range(1, 1.5)
 		$SpinoutTimer.start()
-		
+
 		var tween = get_tree().create_tween()
-		tween.tween_property(self, "scale", Vector2(0.7, 0.7), $SpinoutTimer.wait_time)
-	
+		var velocity_tween = get_tree().create_tween()
+		tween.tween_property(self, "scale", Vector2(0.1, 0.1), $SpinoutTimer.wait_time)
+		velocity_tween.tween_property(self, "velocity", Vector2.ZERO, $SpinoutTimer.wait_time)
+
 func _on_spinout_timer_timeout() -> void:
 	explode()
