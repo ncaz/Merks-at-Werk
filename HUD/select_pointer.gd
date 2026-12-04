@@ -17,6 +17,8 @@ var current_tween: Tween
 
 @export_category("Audio")
 @export var  bgm: AudioStream
+@export var  load_music: bool = true #Set for menus that share music tracks with others
+
 func _ready() -> void:
 	if hover_pointer:
 		hover_pointer.visible = false
@@ -38,7 +40,8 @@ func _ready() -> void:
 	#if !Dialogic.is_node_ready():
 		#await Dialogic.ready
 	#Dialogic.start("test_timeline")
-	AudioManager.play(bgm)
+	if load_music:
+		AudioManager.play(bgm)
 
 func _on_button_hover(button: Control) -> void:
 	hover_pointer.visible = true
