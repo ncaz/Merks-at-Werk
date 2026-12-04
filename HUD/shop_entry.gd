@@ -12,6 +12,12 @@ var ability: PowerupMove
 
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	for child in get_children():
+		if child is Control and child != buy_button:
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	buy_button.mouse_filter = Control.MOUSE_FILTER_STOP
+	buy_button.move_to_front()
 	buy_button.pressed.connect(_on_buy_button_pressed)
 
 
@@ -24,7 +30,8 @@ func setup(data: PowerupMove) -> void:
 
 
 func set_state(owned: bool, affordable: bool) -> void:
-	buy_button.disabled = owned or not affordable
+	buy_button.disabled = owned
+	buy_button.modulate = Color.WHITE if affordable else Color(1, 1, 1, 0.5)
 	modulate = Color(1, 1, 1, 0.5) if owned else Color.WHITE
 
 

@@ -2,10 +2,11 @@ extends Control
 
 const ShopEntry = preload("res://HUD/shopEntry.tscn")
 
-@export var unlocked: Array[PowerupMove] = []
-
+@export var all_moves: Array[PowerupMove] = []
+var unlocked: Array[PowerupMove] = []
+signal closed
 var current_category := "moves"
-
+@export var money: Label
 @onready var tabs = $CanvasLayer/TabContainer
 @onready var item_list = $CanvasLayer/TabContainer/Moves/ScrollContainer/ItemList
 @onready var power_list = $CanvasLayer/TabContainer/power/ScrollContainer/ItemList
@@ -14,11 +15,9 @@ var current_category := "moves"
 @onready var close_button = $CanvasLayer/CloseButton
 
 var unlock_ids_0: Array[StringName] = ["dash"]
-var unlock_ids_1: Array[StringName] = []
+var unlock_ids_1: Array[StringName] = ["flashbang"]
 var unlock_ids_2: Array[StringName] = []
 var current_avaliable_ids: Array[StringName] = []
-
-
 func _ready() -> void:
 	moves_button.pressed.connect(show_category.bind("moves"))
 	powerup_button.pressed.connect(show_category.bind("powerup"))
@@ -28,23 +27,31 @@ func _ready() -> void:
 			entry.purchased.connect(refresh)
 		else:
 			push_warning("Entry '%s' has no powerupEntry script attached" % entry.name)
-	open()
 
-
-func open() -> void:
-	show()
-	show_category(current_category)
-
-
+func _process(_delta: float) -> void:
+	money.text = "$ " + str(Globals.dollars)
 func close() -> void:
 	hide()
+	closed.emit()
+func open() -> void:
+	var tiers := [unlock_ids_0, unlock_ids_1, unlock_ids_2]
+	current_avaliable_ids.clear()
+	for i in mini(Globals.shop_visits + 1, tiers.size()):
+		current_avaliable_ids.append_array(tiers[i])
+	Globals.shop_visits += 1
 
+	unlocked.clear()
+	for move in all_moves:
+		if move.id in current_avaliable_ids:
+			unlocked.append(move)
 
+	print("shop visit ", Globals.shop_visits, " ids=", current_avaliable_ids, " moves=", unlocked.size(), "/", all_moves.size())
+	show()
+	show_category(current_category)
 func show_category(category: String) -> void:
 	current_category = category
 	tabs.current_tab = 0 if category == "moves" else 1
 	refresh()
-
 
 func refresh() -> void:
 	for child in item_list.get_children():
@@ -52,6 +59,8 @@ func refresh() -> void:
 
 	for ability in unlocked:
 		if ability.category != current_category:
+			continue
+		if ability.id not in current_avaliable_ids:
 			continue
 		var entry = ShopEntry.instantiate()
 		item_list.add_child(entry)
@@ -63,13 +72,11 @@ func refresh() -> void:
 		if entry.has_method("refresh"):
 			entry.refresh()
 
-
 func is_owned(ability: PowerupMove) -> bool:
 	return ability.id in Globals.owned_ids
-
-
+	
 func can_afford(ability: PowerupMove) -> bool:
-	return true
+	return Globals.dollars >= ability.cost
 
 
 func _on_buy_pressed(ability: PowerupMove) -> void:
@@ -80,8 +87,9 @@ func _on_buy_pressed(ability: PowerupMove) -> void:
 	if player == null:
 		push_warning("Shop: no node in group 'player'")
 		return
-
+	
 	Globals.dollars -= ability.cost
 	Globals.owned_ids.append(ability.id)
 	ability.apply(player)
+	print("buying ", ability.id, " script=", ability.get_script().resource_path, " owned=", Globals.owned_ids)
 	refresh()

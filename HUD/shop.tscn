@@ -3,11 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://wwqo03vctun0" path="res://HUD/assets/ShopBackColor.png" id="1_10582"]
 [ext_resource type="Script" uid="uid://6nijpu32p827" path="res://HUD/shop_manager.gd" id="1_lqkdr"]
 [ext_resource type="Script" uid="uid://ddn8ftd4f0wx" path="res://Powerups/powerupResources/scripts/powerup_move.gd" id="2_gx0vx"]
-[ext_resource type="PackedScene" uid="uid://o7oefdbr7uhg" path="res://HUD/shopEntry.tscn" id="2_kojw5"]
 [ext_resource type="Texture2D" uid="uid://cdb8krqs73tvc" path="res://HUD/assets/ShopBut1 4.png" id="3_3qce5"]
-[ext_resource type="Resource" uid="uid://dnkkr3pmwyd3v" path="res://Powerups/powerupResources/triple_shot_powerup.tres" id="3_74p1f"]
-[ext_resource type="Resource" uid="uid://d4ednllioc42n" path="res://Powerups/powerupResources/flashbang_powerup.tres" id="4_74p1f"]
+[ext_resource type="Resource" uid="uid://d028be6do0cyw" path="res://Powerups/powerupResources/dash_powerup.tres" id="3_hb3bf"]
+[ext_resource type="Resource" uid="uid://ctrfgcq2umu1u" path="res://Powerups/powerupResources/flashbang_powerup.tres" id="4_74p1f"]
 [ext_resource type="Texture2D" uid="uid://coqhu6isbf1xd" path="res://HUD/assets/ShopBut.png" id="4_lqkdr"]
+[ext_resource type="Script" uid="uid://bqerkdu6pkv5k" path="res://HUD/select_pointer.gd" id="5_hb3bf"]
 [ext_resource type="Texture2D" uid="uid://biovh6oag1bap" path="res://HUD/assets/ShopBut1 2.png" id="5_kln3a"]
 [ext_resource type="Texture2D" uid="uid://0y7lxv3qndd" path="res://HUD/assets/ShopBut1.png" id="6_gx0vx"]
 [ext_resource type="PackedScene" uid="uid://cak1j0138m4xl" path="res://HUD/powerupEntry.tscn" id="7_7edsc"]
@@ -21,11 +21,12 @@ content_margin_bottom = 58.0
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mlslr"]
 content_margin_bottom = 58.0
 
-[node name="Shop" type="Control" unique_id=264461226]
+[node name="Shop" type="Control" unique_id=264461226 node_paths=PackedStringArray("money")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_lqkdr")
-unlocked = Array[ExtResource("2_gx0vx")]([ExtResource("3_74p1f"), ExtResource("3_74p1f"), ExtResource("3_74p1f"), ExtResource("4_74p1f")])
+all_moves = Array[ExtResource("2_gx0vx")]([ExtResource("4_74p1f"), ExtResource("3_hb3bf")])
+money = NodePath("CanvasLayer/Label/TextureRect/moneyText")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1511117116]
 scale = Vector2(2, 2)
@@ -37,7 +38,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 texture = ExtResource("1_10582")
 
-[node name="TabContainer" type="TabContainer" parent="CanvasLayer" unique_id=1792233789]
+[node name="TabContainer" type="TabContainer" parent="CanvasLayer" unique_id=1792233789 node_paths=PackedStringArray("back_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -53,6 +54,8 @@ theme_override_constants/tab_separation = 98
 theme_override_styles/panel = SubResource("StyleBoxEmpty_25c34")
 current_tab = 0
 tab_0/title = "Moves "
+script = ExtResource("5_hb3bf")
+back_button = NodePath("../CloseButton")
 
 [node name="Moves" type="HBoxContainer" parent="CanvasLayer/TabContainer" unique_id=933629222]
 layout_mode = 2
@@ -70,15 +73,6 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-
-[node name="ShopEntry" parent="CanvasLayer/TabContainer/Moves/ScrollContainer/ItemList" unique_id=1768470186 instance=ExtResource("2_kojw5")]
-layout_mode = 2
-
-[node name="ShopEntry2" parent="CanvasLayer/TabContainer/Moves/ScrollContainer/ItemList" unique_id=1141103003 instance=ExtResource("2_kojw5")]
-layout_mode = 2
-
-[node name="ShopEntry3" parent="CanvasLayer/TabContainer/Moves/ScrollContainer/ItemList" unique_id=245945519 instance=ExtResource("2_kojw5")]
-layout_mode = 2
 
 [node name="power" type="HBoxContainer" parent="CanvasLayer/TabContainer" unique_id=234803408]
 visible = false
@@ -130,8 +124,8 @@ offset_left = 7.0
 offset_top = 4.5
 offset_right = 38.5
 offset_bottom = 34.0
-theme_override_font_sizes/font_size = 32
-text = "X"
+theme_override_font_sizes/font_size = 16
+text = "DONE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -180,5 +174,25 @@ offset_right = 171.0
 offset_bottom = 37.5
 theme_override_font_sizes/font_size = 32
 text = "SHOP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Label" unique_id=1711864785]
+layout_mode = 0
+offset_left = -80.0
+offset_top = 188.0
+offset_right = -41.0
+offset_bottom = 221.0
+texture = ExtResource("4_lqkdr")
+flip_h = true
+
+[node name="moneyText" type="Label" parent="CanvasLayer/Label/TextureRect" unique_id=488676187]
+layout_mode = 0
+offset_left = -2.5
+offset_top = 3.5
+offset_right = 37.5
+offset_bottom = 29.5
+theme_override_font_sizes/font_size = 16
+text = "$ 0"
 horizontal_alignment = 1
 vertical_alignment = 1

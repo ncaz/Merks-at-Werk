@@ -72,3 +72,4 @@ func _on_options_pressed() -> void:
 
 func on_back_pressed() -> void:
 	StackManager.close_top()
+	

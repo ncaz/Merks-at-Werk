@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mdq1pjj6l6rx"]
 
 [ext_resource type="Script" uid="uid://cxf1rnewqhfen" path="res://Powerups/flying_friend.gd" id="1_4m8wd"]
-[ext_resource type="Texture2D" uid="uid://biqel4a582bp0" path="res://job.png" id="2_x3t2s"]
+[ext_resource type="Texture2D" path="res://job.png" id="2_x3t2s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3sutc"]
 radius = 31.06445
