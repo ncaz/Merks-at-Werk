@@ -1,6 +1,6 @@
 extends Node2D
 
-const MISSILE_RADIUS = 512
+const MISSILE_RADIUS = 256
 const BULLET_RADIUS = 512
 
 @export var missile_scene: PackedScene = preload("res://Enemy/missile_enemy.tscn")

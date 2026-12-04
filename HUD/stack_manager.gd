@@ -39,7 +39,8 @@ func push_ui(scene: PackedScene) -> Control:
 		var current_top: Control = ui_stack.back()
 		current_top.process_mode = Node.PROCESS_MODE_DISABLED
 		current_top.hide()
-
+	
+	AudioManager.pause()
 	get_tree().paused = true
 
 	var blocker := ColorRect.new()
@@ -92,3 +93,4 @@ func close_top() -> void:
 	pop_ui()
 	if ui_stack.is_empty():
 		get_tree().paused = false
+		AudioManager.resume()

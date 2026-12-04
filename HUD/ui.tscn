@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dk8hyh742vr3j" path="res://HUD/ui.gd" id="1_1j3m6"]
 [ext_resource type="FontFile" uid="uid://dhi4fmghmi168" path="res://fonts/m5x7.ttf" id="2_ewxn7"]
-[ext_resource type="PackedScene" uid="uid://bn8rbrujd2od" path="res://HUD/menus/pause_menu.tscn" id="3_ewxn7"]
 [ext_resource type="Texture2D" uid="uid://c8s3pu0shgf4b" path="res://HUD/assets/mechnews.png" id="4_cmj1r"]
+[ext_resource type="PackedScene" uid="uid://bsdd811shrdgv" path="res://HUD/pause_menu.tscn" id="4_v11f2"]
 [ext_resource type="Texture2D" uid="uid://d0cgxkc0bldoy" path="res://HUD/assets/triangle.png" id="5_8mrxo"]
 [ext_resource type="PackedScene" uid="uid://h3lv45nlms13" path="res://HUD/radar.tscn" id="6_8j7r1"]
 [ext_resource type="AudioStream" uid="uid://ukf0xodrjve2" path="res://explosion.wav" id="7_vgrgu"]
@@ -233,7 +233,10 @@ _data = {
 [node name="UI" type="CanvasLayer" unique_id=1804255402]
 process_mode = 3
 script = ExtResource("1_1j3m6")
-ticker_message = "         FUX NEWS: GAY FROGS ARE DIVORCING         MNN: Texas Megaunion Annexes Canada. Social media platform \"Merkkit\" banned for suicide enforcement violations. Musical \"Madison\" does not hit broadway. Gay people annex Neo-New York"
+ticker_message = "         FAUX NEWS: GAY FROGS ARE DIVORCING         MNN: Texas Megaunion Annexes Canada.         Social media platform \"Merkkit\" sanctioned for suicide enforcement violations.         Musical \"Madison\" does not hit broadway.         Mecha-Labour party promises regulations for armed Mecha-Bots.         Alleged Relic thief spotted at local university         "
+
+[node name="PauseMenu" parent="." unique_id=144822675 instance=ExtResource("4_v11f2")]
+visible = false
 
 [node name="Radar" parent="." unique_id=150508089 instance=ExtResource("6_8j7r1")]
 position = Vector2(256, 405)
@@ -260,9 +263,6 @@ offset_bottom = 26.0
 text = "Score:"
 label_settings = SubResource("LabelSettings_8mrxo")
 horizontal_alignment = 1
-
-[node name="PauseMenu" parent="." unique_id=566585682 instance=ExtResource("3_ewxn7")]
-visible = false
 
 [node name="ColorRect3" type="ColorRect" parent="." unique_id=300059622]
 offset_top = 444.0
