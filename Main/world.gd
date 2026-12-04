@@ -12,7 +12,7 @@ var levels : Array[String] = [
 var level_field_counts: Array[int] = [
 	1,
 	3,
-	8,
+	4,
 ]
 
 
@@ -35,12 +35,9 @@ func _process(_delta: float) -> void:
 
 
 func load_level(index : int):
-	if 0 <= index and index < levels.size():
-		if current_field:
-			current_field.queue_free()
+	if has_level(index):
 		current_level_index = index
-		current_field_index = 0
-		load_field(current_field_index)
+		load_field(1)
 
 
 func load_field(index : int):
@@ -64,6 +61,11 @@ func next_field() -> void:
 	transitioning = true
 	var next_index := current_field_index + 1
 	var has_next := has_field(next_index)
+	var next_level := current_level_index
+	if not has_next and has_level(current_level_index + 1):
+		next_level = current_level_index + 1
+		next_index = 1
+		has_next = true
 	var player = get_tree().get_first_node_in_group("player")
 	var wipe: ScreenWipe = get_tree().get_first_node_in_group("screen_wipe")
 
@@ -75,6 +77,7 @@ func next_field() -> void:
 	clear_leftovers()
 	player.finish_exit()
 	if has_next:
+		current_level_index = next_level
 		load_field(next_index)
 	else:
 		show_win(player)
@@ -109,6 +112,12 @@ func has_field(index: int) -> bool:
 	if index < 0 or index > level_field_counts[current_level_index]:
 		return false
 	return ResourceLoader.exists(field_path(index))
+
+
+func has_level(index: int) -> bool:
+	if index < 0 or index >= levels.size():
+		return false
+	return ResourceLoader.exists(get_level(index) + "field_1.tscn")
 
 
 func field_path(index: int) -> String:
