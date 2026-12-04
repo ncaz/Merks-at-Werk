@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bn8rbrujd2od" path="res://HUD/menus/pause_menu.tscn" id="3_ewxn7"]
 [ext_resource type="Texture2D" uid="uid://c8s3pu0shgf4b" path="res://HUD/assets/mechnews.png" id="4_cmj1r"]
 [ext_resource type="Texture2D" uid="uid://d0cgxkc0bldoy" path="res://HUD/assets/triangle.png" id="5_8mrxo"]
-[ext_resource type="Texture2D" uid="uid://biqel4a582bp0" path="res://job.png" id="6_pcneq"]
+[ext_resource type="PackedScene" uid="uid://h3lv45nlms13" path="res://HUD/radar.tscn" id="6_8j7r1"]
+[ext_resource type="Texture2D" path="res://job.png" id="6_pcneq"]
 [ext_resource type="AudioStream" uid="uid://ukf0xodrjve2" path="res://explosion.wav" id="7_vgrgu"]
 [ext_resource type="Shader" uid="uid://hdi0vv2i8cqi" path="res://HUD/ui.tres" id="8_v11f2"]
 [ext_resource type="Texture2D" uid="uid://c0f0ac2qkl585" path="res://HUD/assets/warning.png" id="9_8j7r1"]
@@ -235,12 +236,17 @@ process_mode = 3
 script = ExtResource("1_1j3m6")
 ticker_message = "         FUX NEWS: GAY FROGS ARE DIVORCING         MNN: Texas Megaunion Annexes Canada. Social media platform \"Merkkit\" banned for suicide enforcement violations. Musical \"Madison\" does not hit broadway. Gay people annex Neo-New York"
 
+[node name="Radar" parent="." unique_id=150508089 instance=ExtResource("6_8j7r1")]
+position = Vector2(256, 405)
+scale = Vector2(0.46, 0.46)
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2087044136]
 offset_right = 256.0
 offset_bottom = 240.0
 scale = Vector2(2, 2)
 texture = SubResource("CompressedTexture2D_fyqef")
 stretch_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="ColorRect10" type="ColorRect" parent="." unique_id=1705138656]
 offset_left = 159.0
@@ -421,6 +427,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="JobFlash" type="TextureRect" parent="Flash Job" unique_id=1585810209]
 visible = false
