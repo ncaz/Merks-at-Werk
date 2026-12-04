@@ -13,7 +13,7 @@ var current_tween: Tween
 @export var options_button: Button
 @export var back_button: Button
 @export var quit_button: Button
-
+@export var crt_button: BaseButton
 func _ready() -> void:
 	if hover_pointer:
 		hover_pointer.visible = false
@@ -28,6 +28,9 @@ func _ready() -> void:
 	if options_button: options_button.pressed.connect(_on_options_pressed)
 	if back_button: back_button.pressed.connect(on_back_pressed)
 	if quit_button: quit_button.pressed.connect(_on_quit_button_pressed)
+	if crt_button:
+		crt_button.set_pressed_no_signal(CrtSettings.enabled)
+		crt_button.toggled.connect(_on_crt_toggled)
 
 	#if !Dialogic.is_node_ready():
 		#await Dialogic.ready
@@ -59,8 +62,11 @@ func on_resume_button_pressed() -> void:
 	StackManager.close_top()
 
 func _on_quit_button_pressed() -> void:
+	CrtSettings.reset_crt()
+	get_tree().paused = false
 	get_tree().quit()
-
+func _on_crt_toggled(pressed: bool) -> void:
+	CrtSettings.set_crt_enabled(pressed)
 func _on_options_pressed() -> void:
 	StackManager.open_options()
 

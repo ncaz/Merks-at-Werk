@@ -4,11 +4,12 @@
 [ext_resource type="Script" uid="uid://bqerkdu6pkv5k" path="res://HUD/select_pointer.gd" id="1_h0ct8"]
 [ext_resource type="Texture2D" uid="uid://dnqst52l2a3h6" path="res://HUD/assets/ui_container.png" id="2_6ktj5"]
 
-[node name="Options" type="Control" unique_id=596716432 node_paths=PackedStringArray("back_button")]
+[node name="Options" type="Control" unique_id=596716432 node_paths=PackedStringArray("back_button", "crt_button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_h0ct8")
 back_button = NodePath("Button")
+crt_button = NodePath("VBoxContainer/CheckButton")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=497777945]
 layout_mode = 0
