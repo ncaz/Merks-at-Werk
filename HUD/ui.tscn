@@ -302,7 +302,7 @@ offset_right = 512.0
 offset_bottom = 480.0
 color = Color(1, 0.19215687, 0, 1)
 
-[node name="News Ticker2" type="Label" parent="." unique_id=1255580593]
+[node name="NewsTicker" type="Label" parent="." unique_id=1255580593]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -417,7 +417,15 @@ metadata/_edit_group_ = true
 [node name="TimerText" type="Label" parent="." unique_id=1033772571]
 offset_right = 40.0
 offset_bottom = 13.0
+theme_override_font_sizes/font_size = 24
 text = "Time: "
+
+[node name="LevelText" type="Label" parent="." unique_id=732114563]
+offset_left = 512.0
+offset_right = 558.0
+offset_bottom = 19.0
+theme_override_font_sizes/font_size = 24
+text = "Level"
 
 [node name="ScreenFlash" type="Control" parent="." unique_id=1662448521]
 layout_mode = 3
@@ -443,7 +451,7 @@ libraries/ = SubResource("AnimationLibrary_v11f2")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="ScreenFlash" unique_id=1561238675]
 volume_db = 10.0
 
-[node name="Warning Symbol" type="Control" parent="." unique_id=817825337]
+[node name="WarningSymbol" type="Control" parent="." unique_id=817825337]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
@@ -453,7 +461,7 @@ offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Warning Symbol" unique_id=951660330]
+[node name="HBoxContainer" type="HBoxContainer" parent="WarningSymbol" unique_id=951660330]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -466,17 +474,17 @@ grow_horizontal = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.085, 0.085)
 
-[node name="TextureRect2" type="TextureRect" parent="Warning Symbol/HBoxContainer" unique_id=75432003]
+[node name="TextureRect2" type="TextureRect" parent="WarningSymbol/HBoxContainer" unique_id=75432003]
 material = SubResource("ShaderMaterial_vgrgu")
 custom_maximum_size = Vector2(31, 31)
 layout_mode = 2
 texture = ExtResource("9_8j7r1")
 
-[node name="Label" type="Label" parent="Warning Symbol/HBoxContainer" unique_id=183722621]
+[node name="Label" type="Label" parent="WarningSymbol/HBoxContainer" unique_id=183722621]
 layout_mode = 2
 text = "Warning"
 label_settings = SubResource("LabelSettings_3sutc")
 horizontal_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Warning Symbol" unique_id=1658190515]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WarningSymbol" unique_id=1658190515]
 libraries/ = SubResource("AnimationLibrary_e8201")

@@ -49,6 +49,5 @@ func pause():
 		bgm_player.stream_paused = true
 
 func resume():
-	if !bgm_player.playing:
-		print("resume! ", pos)
-		bgm_player.stream_paused = false
+	print("resume! ", pos)
+	bgm_player.stream_paused = false

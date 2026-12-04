@@ -56,6 +56,7 @@ resume_button = NodePath("Resume")
 options_button = NodePath("Options")
 back_button = NodePath("Resume")
 quit_button = NodePath("Quit")
+load_music = false
 
 [node name="Resume" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1589061032]
 layout_mode = 2

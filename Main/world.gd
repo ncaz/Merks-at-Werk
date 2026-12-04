@@ -26,6 +26,7 @@ var transitioning: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_level_index = 1
+	Globals.current_level = current_level_index
 	load_field(1)
 
 
@@ -39,11 +40,11 @@ func load_level(index : int):
 		current_level_index = index
 		load_field(1)
 
-
 func load_field(index : int):
 	if not has_field(index):
 		push_warning("No field %d in level %d" % [index, current_level_index])
 		return
+	Globals.current_level = current_level_index
 	if current_field:
 		current_field.queue_free()
 	var path := field_path(index)

@@ -116,11 +116,13 @@ func move_exit(delta: float):
 
 
 func move_default(delta: float):
+	set_collision_layer_value(1, true)
 	input_axis = get_input_axis()
 
 	if input_axis != Vector2.ZERO:
 		if get_dodge_pressed():
 			if is_orthogonal(axis, input_axis) and dodge_cooldown == 0:
+				set_collision_layer_value(1, false)
 				dodge = Dodge.new(DODGE_DURATION, input_axis)
 				dodge_cooldown = DODGE_COOLDOWN_DURATION
 		else:
@@ -130,7 +132,7 @@ func move_default(delta: float):
 		current_acceleration = ACCELERATION - FRICTION
 	var accel = axis * current_acceleration * delta
 	velocity += accel
-	velocity = velocity.limit_length(MAX_SPEED) if not Input.is_action_pressed("DebugStop") else Vector2.ZERO
+	velocity = velocity.limit_length(MAX_SPEED) #if not Input.is_action_pressed("DebugStop") else Vector2.ZERO
 
 func check_powerups():
 	if get_bomb_pressed():
@@ -140,11 +142,12 @@ func check_powerups():
 					enemy.spin_out()
 					screen_flash.emit()
 	if Input.is_action_just_pressed("Friendship"):
-		fly_above_level()
 		return
-		var friend = flying_friend.instantiate()
-		friend.global_position = global_position
-		get_parent().add_child(friend)
+		#fly_above_level()
+		#return
+		#var friend = flying_friend.instantiate()
+		#friend.global_position = global_position
+		#get_parent().add_child(friend)
 
 
 func rotate_default(_delta: float):

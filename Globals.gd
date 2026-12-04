@@ -11,6 +11,8 @@ var owned_ids: Array[StringName] = []
 var upgrade_levels: Dictionary = {}
 var dollars: int = 0
 
+var current_level: int
+
 func wrapped_displacement(from: Vector2, to: Vector2) -> Vector2:
 	var displacement = to - from
 	displacement.x = wrapf(

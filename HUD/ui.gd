@@ -13,15 +13,17 @@ var hurry_texture: Texture2D = load("res://HUD/assets/hurry.png")
 func _process(_delta: float) -> void:
 	# Handle News Ticker
 	if ticker_increment < len(ticker_message):
-		$"News Ticker2".text += ticker_message.substr(ticker_increment, 1)
+		$"NewsTicker".text += ticker_message.substr(ticker_increment, 1)
 		ticker_increment += 1
 	else:
 		ticker_increment = 0
-		$"News Ticker2".text = ""
+		$"NewsTicker".text = ""
 
 	$ScoreText.text = "Score: " + str(Globals.score)
 	$TimerText.text = "Time: " + str(int(Globals.field_time_left))
-
+	$LevelText.text = "Level " + str(Globals.current_level)
+	
+	$LevelText.global_position.x = 512 - $LevelText.get_rect().size.x
 
 func resume_game():
 	StackManager.close_top()
@@ -34,20 +36,20 @@ func screen_flash():
 
 
 func flash_warning():
-	if !$"Warning Symbol/AnimationPlayer".is_playing():
-		$"Warning Symbol/HBoxContainer/TextureRect2".texture = warning_texture
-		$"Warning Symbol/HBoxContainer/Label".text = "WARNING"
-		$"Warning Symbol/AnimationPlayer".play("Warning")
+	if !$"WarningSymbol/AnimationPlayer".is_playing():
+		$"WarningSymbol/HBoxContainer/TextureRect2".texture = warning_texture
+		$"WarningSymbol/HBoxContainer/Label".text = "WARNING"
+		$"WarningSymbol/AnimationPlayer".play("Warning")
 	else:
-		await $"Warning Symbol/AnimationPlayer".animation_finished
+		await $"WarningSymbol/AnimationPlayer".animation_finished
 		flash_warning()
 
 
 func flash_time_warning():
-	if !$"Warning Symbol/AnimationPlayer".is_playing():
-		$"Warning Symbol/HBoxContainer/TextureRect2".texture = hurry_texture
-		$"Warning Symbol/HBoxContainer/Label".text = "HURRY!"
-		$"Warning Symbol/AnimationPlayer".play("Warning")
+	if !$"WarningSymbol/AnimationPlayer".is_playing():
+		$"WarningSymbol/HBoxContainer/TextureRect2".texture = hurry_texture
+		$"WarningSymbol/HBoxContainer/Label".text = "HURRY!"
+		$"WarningSymbol/AnimationPlayer".play("Warning")
 	else:
-		await $"Warning Symbol/AnimationPlayer".animation_finished
+		await $"WarningSymbol/AnimationPlayer".animation_finished
 		flash_time_warning()
