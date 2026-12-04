@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://h3lv45nlms13"]
+
+[ext_resource type="Script" uid="uid://ba6bt7m63noq2" path="res://HUD/radar.gd" id="1_e3drp"]
+[ext_resource type="Texture2D" uid="uid://bfrm1d07g7hnq" path="res://radar.png" id="2_aj6fv"]
+
+[node name="Radar" type="Node2D" unique_id=150508089]
+script = ExtResource("1_e3drp")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=833902567]
+texture_filter = 4
+texture = ExtResource("2_aj6fv")
+
+[node name="Icons" type="Node2D" parent="." unique_id=1533917174]
+scale = Vector2(0.15, 0.15)

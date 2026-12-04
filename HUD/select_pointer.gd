@@ -14,6 +14,9 @@ var current_tween: Tween
 @export var back_button: Button
 @export var quit_button: Button
 @export var crt_button: BaseButton
+
+@export_category("Audio")
+@export var  bgm: AudioStream
 func _ready() -> void:
 	if hover_pointer:
 		hover_pointer.visible = false
@@ -35,6 +38,8 @@ func _ready() -> void:
 	#if !Dialogic.is_node_ready():
 		#await Dialogic.ready
 	#Dialogic.start("test_timeline")
+	AudioManager.play(bgm)
+
 func _on_button_hover(button: Control) -> void:
 	hover_pointer.visible = true
 	
