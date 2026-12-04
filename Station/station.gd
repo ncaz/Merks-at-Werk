@@ -121,15 +121,15 @@ func _on_part_hit(part: Node) -> void:
 	var tween := create_tween().set_parallel(true)
 	_hit_tweens[part] = tween
 
-	mat.set_shader_parameter("flash_amount", 0.8)
-	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.15)
+	mat.set_shader_parameter("flash_amount", 0.3)
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.01)
 
-	sprite.scale = Vector2(1.05, 1.05)
+	sprite.scale = Vector2(1.00, 1.00)
 	tween.tween_property(sprite, "scale", Vector2.ONE, 0.2)\
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	var shake := create_tween()
 	for i in 4:
 		shake.tween_property(sprite, "position",
-			Vector2(randf_range(-1, 1), randf_range(-1, 1)), 0.03)
+			Vector2(randf_range(-0.5, 0.5), randf_range(-0.5, 0.5)), 0.03)
 	shake.tween_property(sprite, "position", Vector2.ZERO, 0.03)

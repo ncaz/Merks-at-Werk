@@ -20,6 +20,7 @@ func _process(_delta: float) -> void:
 		$"NewsTicker".text = ""
 
 	$ScoreText.text = "Score: " + str(Globals.score)
+	$moneyText.text = "$ " + str(Globals.dollars)
 	$TimerText.text = "Time: " + str(int(Globals.field_time_left))
 	$LevelText.text = "Level " + str(Globals.current_level)
 	

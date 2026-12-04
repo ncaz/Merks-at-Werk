@@ -14,6 +14,11 @@ signal purchased
 
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child in get_children():
+		if child is Control and child != buy_button:
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	buy_button.mouse_filter = Control.MOUSE_FILTER_STOP
 	buy_button.pressed.connect(_on_buy_button_pressed)
 	refresh()
 
