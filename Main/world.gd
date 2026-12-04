@@ -16,9 +16,9 @@ var level_field_counts: Array[int] = [
 ]
 
 
-var current_level
+var current_level				# unused?
 var current_level_index: int = 1
-var current_field
+var current_field				# this is a node
 var current_field_index: int = 0
 var map_size : Vector2
 var transitioning: bool = false
