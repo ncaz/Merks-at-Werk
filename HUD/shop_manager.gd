@@ -2,8 +2,12 @@ extends Control
 
 const ShopEntry = preload("res://HUD/shopEntry.tscn")
 
-@export var unlocked: Array[PowerupMove] = []
+@export var all_moves: Array[PowerupMove] = []
+@export var money: Label
 
+signal closed
+
+var unlocked: Array[PowerupMove] = []
 var current_category := "moves"
 
 @onready var tabs = $CanvasLayer/TabContainer
@@ -14,7 +18,7 @@ var current_category := "moves"
 @onready var close_button = $CanvasLayer/CloseButton
 
 var unlock_ids_0: Array[StringName] = ["dash"]
-var unlock_ids_1: Array[StringName] = []
+var unlock_ids_1: Array[StringName] = ["flashbang"]
 var unlock_ids_2: Array[StringName] = []
 var current_avaliable_ids: Array[StringName] = []
 
@@ -25,19 +29,34 @@ func _ready() -> void:
 	close_button.pressed.connect(close)
 	for entry in power_list.get_children():
 		if entry.has_signal("purchased"):
-			entry.purchased.connect(refresh)
+			entry.purchased.connect(_on_upgrade_purchased)
 		else:
 			push_warning("Entry '%s' has no powerupEntry script attached" % entry.name)
-	open()
 
 
-func open() -> void:
-	show()
-	show_category(current_category)
+func _process(_delta: float) -> void:
+	money.text = "$ " + str(Globals.dollars)
 
 
 func close() -> void:
 	hide()
+	closed.emit()
+
+
+func open() -> void:
+	var tiers := [unlock_ids_0, unlock_ids_1, unlock_ids_2]
+	current_avaliable_ids.clear()
+	for i in mini(Globals.shop_visits + 1, tiers.size()):
+		current_avaliable_ids.append_array(tiers[i])
+	Globals.shop_visits += 1
+
+	unlocked.clear()
+	for move in all_moves:
+		if move.id in current_avaliable_ids:
+			unlocked.append(move)
+
+	show()
+	show_category(current_category)
 
 
 func show_category(category: String) -> void:
@@ -51,7 +70,7 @@ func refresh() -> void:
 		child.queue_free()
 
 	for ability in unlocked:
-		if ability.category != current_category:
+		if ability.category != "moves":
 			continue
 		var entry = ShopEntry.instantiate()
 		item_list.add_child(entry)
@@ -69,19 +88,19 @@ func is_owned(ability: PowerupMove) -> bool:
 
 
 func can_afford(ability: PowerupMove) -> bool:
-	return true
+	return Globals.dollars >= ability.cost
 
 
 func _on_buy_pressed(ability: PowerupMove) -> void:
 	if is_owned(ability) or not can_afford(ability):
 		return
-
-	var player = get_tree().get_first_node_in_group("player")
-	if player == null:
-		push_warning("Shop: no node in group 'player'")
-		return
-
 	Globals.dollars -= ability.cost
 	Globals.owned_ids.append(ability.id)
-	ability.apply(player)
+	refresh()
+
+func _on_upgrade_purchased() -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	print("upgrade purchased. levels=", Globals.upgrade_levels, " player=", player)
+	if player and player.has_method("apply_upgrades"):
+		player.apply_upgrades()
 	refresh()

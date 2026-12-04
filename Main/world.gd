@@ -3,7 +3,7 @@ extends Node
 const EXIT_HOLD := 0.9
 const BLACK_HOLD := 0.3
 const WIN_SCREEN := preload("res://HUD/win_screen.tscn")
-
+const SHOP_SCENE := preload("res://HUD/shop.tscn")
 var levels : Array[String] = [
 	"00",
 	"01",
@@ -54,7 +54,6 @@ func load_field(index : int):
 	map_size = current_field.map_size
 	current_field.field_clear.connect(next_field)
 
-
 func next_field() -> void:
 	if transitioning or is_demo_field():
 		return
@@ -76,7 +75,9 @@ func next_field() -> void:
 
 	clear_leftovers()
 	player.finish_exit()
+
 	if has_next:
+		await run_shop(player, wipe)
 		current_level_index = next_level
 		load_field(next_index)
 	else:
@@ -87,6 +88,28 @@ func next_field() -> void:
 		await wipe.reveal()
 	transitioning = not has_next
 
+
+func run_shop(player: Node, wipe: ScreenWipe) -> void:
+	if current_field:
+		current_field.queue_free()
+		current_field = null
+	player.hide()
+	player.set_process(false)
+	player.set_physics_process(false)
+
+	var shop = SHOP_SCENE.instantiate()
+	get_tree().current_scene.add_child(shop)
+	shop.open()
+	if wipe:
+		await wipe.reveal()
+	await shop.closed
+	if wipe:
+		await wipe.cover()
+	shop.queue_free()
+
+	player.show()
+	player.set_process(true)
+	player.set_physics_process(true)
 
 func show_win(player: Node) -> void:
 	if current_field:

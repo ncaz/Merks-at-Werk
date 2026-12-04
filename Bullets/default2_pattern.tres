@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShotPattern" format=3 uid="uid://cnmjknfmcwj1o"]
+
+[ext_resource type="PackedScene" uid="uid://cy5oo282a0agm" path="res://Player/player_bullet.tscn" id="1_oe6bu"]
+[ext_resource type="Script" uid="uid://diyh76t1kbfuk" path="res://Bullets/shot_pattern.gd" id="2_xiv02"]
+
+[resource]
+script = ExtResource("2_xiv02")
+bullet_scene = ExtResource("1_oe6bu")
+firing_rate = 0.5
+bullet_count = 2
+spread_angle = 10.0
+metadata/_custom_type_script = "uid://diyh76t1kbfuk"

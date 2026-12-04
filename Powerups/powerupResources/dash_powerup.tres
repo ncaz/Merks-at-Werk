@@ -1,9 +1,13 @@
-[gd_resource type="Resource" script_class="PowerupMove" format=3 uid="uid://d028be6do0cyw"]
+[gd_resource type="Resource" script_class="DashMove" format=3 uid="uid://d028be6do0cyw"]
 
-[ext_resource type="Script" uid="uid://ddn8ftd4f0wx" path="res://Powerups/powerupResources/scripts/powerup_move.gd" id="1_n0evd"]
+[ext_resource type="Texture2D" uid="uid://bur2guxemvskl" path="res://Powerups/powerupResources/icons/dash_icon.png" id="1_d0vax"]
+[ext_resource type="Script" uid="uid://dahyctjq1fcrq" path="res://Powerups/powerupResources/scripts/dash_move.gd" id="2_d0vax"]
 
 [resource]
-script = ExtResource("1_n0evd")
+script = ExtResource("2_d0vax")
 id = &"dash"
 display_name = "Dash"
-description = "Press Shift to quickly dodge to your left or right"
+description = "Click Shift to Dodge!"
+cost = 10
+icon = ExtResource("1_d0vax")
+input_action = &"Dodge"

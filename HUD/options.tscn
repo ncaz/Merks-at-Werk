@@ -56,12 +56,29 @@ autowrap_trim_flags = 0
 
 [node name="Button" type="Button" parent="." unique_id=121068430]
 layout_mode = 0
-offset_left = 215.0
+offset_left = 235.0
 offset_top = 422.0
-offset_right = 267.0
+offset_right = 287.0
 offset_bottom = 456.0
 theme_override_fonts/font = ExtResource("1_83br3")
 theme_override_font_sizes/font_size = 32
 text = "Back"
+
+[node name="Label2" type="Label" parent="." unique_id=1229192715]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 185.0
+offset_right = 514.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 27
+text = "Controls:
+WASD Controls or arrow keys to move
+Pause = esc
+Bomb = F
+Friend Bot = G
+Dodge = Shift
+
+"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

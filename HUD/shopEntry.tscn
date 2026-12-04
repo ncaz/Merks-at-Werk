@@ -18,6 +18,7 @@ script = ExtResource("1_yb22b")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("2_yb22b")
 
 [node name="NameLabel" type="Label" parent="." unique_id=1695870172]
@@ -56,10 +57,11 @@ offset_bottom = 48.0
 
 [node name="BuyButton" type="Button" parent="." unique_id=988435709]
 layout_mode = 0
-offset_left = 176.0
+offset_left = 174.0
 offset_top = 16.0
-offset_right = 192.0
+offset_right = 195.0
 offset_bottom = 54.0
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.6961577, 0.84272903, 0.82132983, 1)
 theme_override_font_sizes/font_size = 11
 text = "B

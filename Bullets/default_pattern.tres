@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_y7hm5")
 bullet_scene = ExtResource("1_giajh")
+firing_rate = 0.5
 metadata/_custom_type_script = "uid://diyh76t1kbfuk"
