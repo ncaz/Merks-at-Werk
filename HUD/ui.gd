@@ -6,8 +6,8 @@ var news_scroll_speed: int = 200
 @export var ticker_message: String
 var ticker_increment: int = 1
 
-var warning_texture: Texture2D = load("res://icon.svg")
-var hurry_texture: Texture2D = load("res://Powerups/powerup.png")
+var warning_texture: Texture2D = load("res://HUD/assets/warning.png")
+var hurry_texture: Texture2D = load("res://HUD/assets/warning.png")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -51,7 +51,7 @@ func flash_warning():
 func flash_time_warning():
 	if !$"Warning Symbol/AnimationPlayer".is_playing():
 		$"Warning Symbol/HBoxContainer/TextureRect2".texture = hurry_texture
-		$"Warning Symbol/HBoxContainer/Label".text = "HURRY YOUR ASS"
+		$"Warning Symbol/HBoxContainer/Label".text = "HURRY!"
 		$"Warning Symbol/AnimationPlayer".play("Warning")
 	else:
 		await $"Warning Symbol/AnimationPlayer".animation_finished

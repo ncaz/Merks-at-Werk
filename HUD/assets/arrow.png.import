@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biqel4a582bp0"
-path="res://.godot/imported/job.png-0e7bff1836b183a6e3af0ac8cafe17df.ctex"
+uid="uid://bq3ym2eytgay5"
+path="res://.godot/imported/arrow.png-3f7aa85142a379c531e876670530928b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://job.png"
-dest_files=["res://.godot/imported/job.png-0e7bff1836b183a6e3af0ac8cafe17df.ctex"]
+source_file="res://HUD/assets/arrow.png"
+dest_files=["res://.godot/imported/arrow.png-3f7aa85142a379c531e876670530928b.ctex"]
 
 [params]
 

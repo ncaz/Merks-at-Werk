@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://btmfg00jrqmfk"]
+[gd_scene format=3 uid="uid://cl5y2rg5xbsb8"]
 
 [ext_resource type="Script" uid="uid://ceh273ko46c1h" path="res://HUD/parallax_script.gd" id="1_l7hc5"]
 [ext_resource type="Script" uid="uid://bqerkdu6pkv5k" path="res://HUD/select_pointer.gd" id="1_yudvj"]
