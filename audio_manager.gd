@@ -9,6 +9,7 @@ var fade_tween: Tween
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	bgm_player = AudioStreamPlayer.new()
+	bgm_player.process_mode = AudioStreamPlayer.PROCESS_MODE_ALWAYS
 	add_child(bgm_player)
 	bgm_player.bus = "Master"
 

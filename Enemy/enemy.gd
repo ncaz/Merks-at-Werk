@@ -72,9 +72,7 @@ func _physics_process(delta: float) -> void:
 				rotation = rotate_toward(rotation, target_angle, rot_speed * delta)
 				axis = to_player.normalized()
 		if axis != Vector2.ZERO:
-			if !spinning_out:
-				velocity = speed * axis
-			
+			velocity = speed * axis
 		var collision = move_and_collide(velocity * delta)
 		if collision:
 			var collider = collision.get_collider()
@@ -124,14 +122,16 @@ func spin_out():
 		spinning_out = true
 		max_speed *= 2
 		speed = max_speed
+		set_collision_mask_value(1, false) # Remove from player mask
+		set_collision_mask_value(2, false) # Remove from player_bullet mask
 		set_collision_layer_value(3, false) # Remove from enemy layer
 		$SpinoutTimer.wait_time = randf_range(1, 1.5)
 		$SpinoutTimer.start()
 
 		var tween = get_tree().create_tween()
-		var velocity_tween = get_tree().create_tween()
+		var speed_tween = get_tree().create_tween()
 		tween.tween_property(self, "scale", Vector2(0.1, 0.1), $SpinoutTimer.wait_time)
-		velocity_tween.tween_property(self, "velocity", Vector2.ZERO, $SpinoutTimer.wait_time)
+		speed_tween.tween_property(self, "speed", 0, $SpinoutTimer.wait_time)
 
 func _on_spinout_timer_timeout() -> void:
 	explode()

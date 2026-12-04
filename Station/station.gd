@@ -1,5 +1,8 @@
 extends Node2D
 
+const MISSILE_RADIUS = 512
+const BULLET_RADIUS = 512
+
 @export var missile_scene: PackedScene = preload("res://Enemy/missile_enemy.tscn")
 @export var bullet_scene: PackedScene = preload("res://Station/station_bullet.tscn")
 
@@ -54,7 +57,7 @@ func destroy_station():
 func _on_missle_spawn_timer_timeout() -> void:
 	if is_destroyed:
 		return
-	if Globals.get_distance_to_player(self) > 512:
+	if Globals.get_distance_to_player(self) > MISSILE_RADIUS:
 		print("too far to shoot missile!")
 		return
 	print("shooting missle")
@@ -84,7 +87,7 @@ func _on_bullet_timer_timeout() -> void:
 				closest_weak = weak
 	
 	if closest_weak:
-		if Globals.get_distance_to_player(closest_weak) <= 512:
+		if Globals.get_distance_to_player(closest_weak) <= BULLET_RADIUS:
 			var bullet = bullet_scene.instantiate()
 			bullet.global_position = closest_weak.global_position
 			bullet.axis = (Globals.player_position - bullet.global_position).normalized()

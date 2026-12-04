@@ -10,6 +10,7 @@ anchors_preset = 0
 script = ExtResource("1_h0ct8")
 back_button = NodePath("Button")
 crt_button = NodePath("VBoxContainer/CheckButton")
+load_music = false
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=497777945]
 layout_mode = 0
