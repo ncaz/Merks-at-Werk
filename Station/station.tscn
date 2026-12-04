@@ -2,37 +2,51 @@
 
 [ext_resource type="Script" uid="uid://xxlj5ngmh34b" path="res://Station/station.gd" id="1_g86ch"]
 [ext_resource type="PackedScene" uid="uid://rol23q7uq6d1" path="res://Station/destructible_part.tscn" id="1_qf0mg"]
-[ext_resource type="Texture2D" uid="uid://d228yiil02rsc" path="res://Station/weak.png" id="3_n842p"]
-[ext_resource type="Texture2D" uid="uid://dy8r5fljllga6" path="res://Station/weak_destroyed.png" id="4_paoq3"]
+[ext_resource type="Shader" uid="uid://e6sr4immu23a" path="res://Station/station.gdshader" id="3_paoq3"]
+[ext_resource type="Texture2D" uid="uid://cjuptsin0r2cv" path="res://Station/core_destoryed.png" id="4_n842p"]
+[ext_resource type="Texture2D" uid="uid://c15o3rumvfeq6" path="res://Station/core_base.PNG" id="5_paoq3"]
 [ext_resource type="Texture2D" uid="uid://cpdvlustickvd" path="res://Station/core.png" id="5_u8vu6"]
-[ext_resource type="Texture2D" uid="uid://dsojvn8mxdxxb" path="res://Station/core_destroyed.png" id="6_ppe3g"]
+[ext_resource type="Texture2D" uid="uid://brb0egw3s8k2r" path="res://Station/core_base_destroyed.png" id="6_u8vu6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_paoq3"]
+shader = ExtResource("3_paoq3")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+shader_parameter/weak_color = Color(1, 0.2, 0.1, 1)
+shader_parameter/weak_strength = 0.0
+shader_parameter/pulse_speed = 4.0
 
 [node name="Station" type="Node2D" unique_id=216108015 groups=["station"]]
+scale = Vector2(2, 2)
 script = ExtResource("1_g86ch")
 
 [node name="WeakNorth" parent="." unique_id=283975245 groups=["weak"] instance=ExtResource("1_qf0mg")]
+material = SubResource("ShaderMaterial_paoq3")
 position = Vector2(0, -40)
-start_texture = ExtResource("3_n842p")
-destroyed_texture = ExtResource("4_paoq3")
+start_texture = ExtResource("5_u8vu6")
+destroyed_texture = ExtResource("4_n842p")
 
 [node name="WeakSouth" parent="." unique_id=1894451474 groups=["weak"] instance=ExtResource("1_qf0mg")]
 position = Vector2(0, 40)
-start_texture = ExtResource("3_n842p")
-destroyed_texture = ExtResource("4_paoq3")
+rotation = 3.1415927
+start_texture = ExtResource("5_u8vu6")
+destroyed_texture = ExtResource("4_n842p")
 
 [node name="WeakWest" parent="." unique_id=1711276906 groups=["weak"] instance=ExtResource("1_qf0mg")]
 position = Vector2(-40, 0)
-start_texture = ExtResource("3_n842p")
-destroyed_texture = ExtResource("4_paoq3")
+rotation = -1.5707964
+start_texture = ExtResource("5_u8vu6")
+destroyed_texture = ExtResource("4_n842p")
 
 [node name="WeakEast" parent="." unique_id=517050629 groups=["weak"] instance=ExtResource("1_qf0mg")]
 position = Vector2(40, 0)
-start_texture = ExtResource("3_n842p")
-destroyed_texture = ExtResource("4_paoq3")
+rotation = 1.5707964
+start_texture = ExtResource("5_u8vu6")
+destroyed_texture = ExtResource("4_n842p")
 
 [node name="Core" parent="." unique_id=2086580277 instance=ExtResource("1_qf0mg")]
-start_texture = ExtResource("5_u8vu6")
-destroyed_texture = ExtResource("6_ppe3g")
+start_texture = ExtResource("5_paoq3")
+destroyed_texture = ExtResource("6_u8vu6")
 
 [node name="MissileSpawnPoint" type="Marker2D" parent="." unique_id=1502107126]
 position = Vector2(0, -5)

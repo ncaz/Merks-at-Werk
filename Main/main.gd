@@ -4,7 +4,7 @@ extends Node2D
 
 var level_1_bgm = preload("res://Assets/Music/Track01_Gameplay.mp3")
 func _ready() -> void:
-	$Player.connect("flash_job", $CanvasLayer/UI.flash_job)
+	$Player.connect("screen_flash", $CanvasLayer/UI.screen_flash)
 
 func _process(_delta: float) -> void:
 
@@ -12,7 +12,7 @@ func _process(_delta: float) -> void:
 		copy.queue_free()
 		
 	for entity in get_tree().get_nodes_in_group("looping_entity"):
-			
+
 		if !is_instance_valid(entity):
 			return
 			
@@ -24,10 +24,10 @@ func _process(_delta: float) -> void:
 			wrapf(entity.global_position.y,
 				Globals.map_bounds.position.y,
 				Globals.map_bounds.end.y)
-		)				
+		)
 		if not entity.is_in_group("player") and entity.get_parent() != $CopiedEntities:
 			var displacement: Vector2 = entity.global_position - Globals.player_position
-
+	
 			var x_offset: float = 0.0
 			var y_offset: float = 0.0
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Merks at Werk"
-run/main_scene="uid://cqow47bch5ocs"
+run/main_scene="uid://cl5y2rg5xbsb8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://4q335xxs2p"
 
@@ -22,6 +22,8 @@ CrtSettings="*uid://xskpfo66m6g5"
 HitAnim="*uid://dntfj5ncfimnu"
 AudioManager="*uid://c5m0ud0ew2e0j"
 Dialogic="*uid://ds2q0uclmolvu"
+StackManager="*uid://cw41a0236coix"
+flowerwall_crt="*uid://cc1fomjf362h5"
 
 [dialogic]
 
@@ -91,7 +93,7 @@ version_control/autoload_on_startup=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/flowerwall_crt/plugin.cfg")
 
 [global_group]
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ceh273ko46c1h" path="res://HUD/parallax_script.gd" id="1_l7hc5"]
 [ext_resource type="Script" uid="uid://bqerkdu6pkv5k" path="res://HUD/select_pointer.gd" id="1_yudvj"]
+[ext_resource type="AudioStream" uid="uid://timfx14v8gs" path="res://Assets/Music/Track02_Menu.mp3" id="2_fojc5"]
 [ext_resource type="Texture2D" uid="uid://yg3m342ls8bn" path="res://HUD/assets/background.png" id="2_mg70j"]
 [ext_resource type="Texture2D" uid="uid://14g6fenunvgq" path="res://HUD/assets/back_city.png" id="3_yudvj"]
 [ext_resource type="Texture2D" uid="uid://durffvvtolppx" path="res://HUD/assets/front_city.png" id="4_qvokx"]
@@ -16,6 +17,7 @@ script = ExtResource("1_yudvj")
 hover_pointer = NodePath("CanvasLayer/TextureRect")
 buttons = [NodePath("CanvasLayer/VBoxContainer/start_button"), NodePath("CanvasLayer/VBoxContainer/options"), NodePath("CanvasLayer/VBoxContainer/quit_button")]
 pointer_offset = Vector2(190, 0)
+bgm = ExtResource("2_fojc5")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2037814757]
 

@@ -5,25 +5,26 @@ extends Node2D
 
 @export_category("Scoring")
 @export var score: int = 1250
-
+@export var weak_shader: Shader = preload("res://Station/station.gdshader")
+var _hit_tweens := {}
 var is_destroyed = false
 
 signal destroyed
-
 func _get_weaks() -> Array[DestructiblePart]:
-	
-	return get_children().filter(
-		func(child):
-			return child.is_in_group("weak"),
-	)
-
-
+	var result: Array[DestructiblePart] = []
+	for child in get_children():
+		if child.is_in_group("weak"):
+			result.append(child)
+	return result
 func _ready():
 	$Core.destroyed.connect(destroy_station)
+	_setup_part_visuals($Core, false)
+	$Core.damaged.connect(_on_part_hit.bind($Core))
 
 	for child in _get_weaks():
 		child.destroyed.connect(_check_weaks_destroyed)
-
+		_setup_part_visuals(child, true)
+		child.damaged.connect(_on_part_hit.bind(child))
 
 func _check_weaks_destroyed():
 	print("checking weaks")
@@ -53,10 +54,12 @@ func destroy_station():
 func _on_missle_spawn_timer_timeout() -> void:
 	if is_destroyed:
 		return
+	if Globals.get_distance_to_player(self) > 512:
+		print("too far to shoot missile!")
+		return
 	print("shooting missle")
 	if missile_scene == null:
 		return
-
 	var missile = missile_scene.instantiate()
 	
 	missile.global_position = $MissileSpawnPoint.global_position
@@ -81,11 +84,49 @@ func _on_bullet_timer_timeout() -> void:
 				closest_weak = weak
 	
 	if closest_weak:
-		var bullet = bullet_scene.instantiate()
-			
-		bullet.global_position = closest_weak.global_position
-		bullet.axis = (Globals.player_position - bullet.global_position).normalized()
-		bullet.look_at(Globals.player_position)
+		if Globals.get_distance_to_player(closest_weak) <= 512:
+			var bullet = bullet_scene.instantiate()
+			bullet.global_position = closest_weak.global_position
+			bullet.axis = (Globals.player_position - bullet.global_position).normalized()
+			bullet.look_at(Globals.player_position)
+
+			get_tree().current_scene.add_child(bullet)
+		else:
+			print("weak too far from player")
 		
-		get_tree().current_scene.add_child(bullet)
-		
+func _setup_part_visuals(part: Node, is_weak: bool) -> void:
+	var sprite := part.get_node_or_null("Sprite2D") as CanvasItem
+	if sprite == null:
+		return
+	var mat := ShaderMaterial.new()
+	mat.shader = weak_shader
+	mat.set_shader_parameter("weak_strength", 1.0 if is_weak else 0.0)
+	sprite.material = mat
+
+
+func _on_part_hit(part: Node) -> void:
+	if is_destroyed:
+		return
+	var sprite := part.get_node_or_null("Sprite2D") as Node2D
+	if sprite == null:
+		return
+	var mat := sprite.material as ShaderMaterial
+
+	if _hit_tweens.has(part) and _hit_tweens[part].is_valid():
+		_hit_tweens[part].kill()
+
+	var tween := create_tween().set_parallel(true)
+	_hit_tweens[part] = tween
+
+	mat.set_shader_parameter("flash_amount", 0.8)
+	tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.15)
+
+	sprite.scale = Vector2(1.05, 1.05)
+	tween.tween_property(sprite, "scale", Vector2.ONE, 0.2)\
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	var shake := create_tween()
+	for i in 4:
+		shake.tween_property(sprite, "position",
+			Vector2(randf_range(-1, 1), randf_range(-1, 1)), 0.03)
+	shake.tween_property(sprite, "position", Vector2.ZERO, 0.03)
