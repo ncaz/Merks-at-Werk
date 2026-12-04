@@ -8,19 +8,30 @@ extends Control
 @export var pause_menu : Control
 
 var current_tween: Tween
+@export var start_button: Button
+@export var resume_button: Button
+@export var options_button: Button
+@export var back_button: Button
+@export var quit_button: Button
 
 func _ready() -> void:
-	hover_pointer.visible = false
-	hover_pointer.modulate.a = 0.0
+	if hover_pointer:
+		hover_pointer.visible = false
+		hover_pointer.modulate.a = 0.0
 
 	for button in buttons:
 		button.mouse_entered.connect(_on_button_hover.bind(button))
 		button.mouse_exited.connect(_on_button_unhover)
-		
-	if !Dialogic.is_node_ready():
-		await Dialogic.ready
-	Dialogic.start("test_timeline")
 
+	if start_button: start_button.pressed.connect(_on_start_button_pressed)
+	if resume_button: resume_button.pressed.connect(on_resume_button_pressed)
+	if options_button: options_button.pressed.connect(_on_options_pressed)
+	if back_button: back_button.pressed.connect(on_back_pressed)
+	if quit_button: quit_button.pressed.connect(_on_quit_button_pressed)
+
+	#if !Dialogic.is_node_ready():
+		#await Dialogic.ready
+	#Dialogic.start("test_timeline")
 func _on_button_hover(button: Control) -> void:
 	hover_pointer.visible = true
 	
@@ -40,20 +51,18 @@ func _on_button_unhover() -> void:
 	current_tween.tween_property(hover_pointer, "modulate:a", 0.0, tween_duration)
 	current_tween.tween_callback(func(): hover_pointer.visible = false)
 
-
 func _on_start_button_pressed() -> void:
+	StackManager.close_top()
 	get_tree().change_scene_to_file("res://Main/main.tscn")
 
-	
+func on_resume_button_pressed() -> void: 
+	StackManager.close_top()
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 
-
 func _on_options_pressed() -> void:
-	get_tree().change_scene_to_file("res://HUD/options.tscn")
+	StackManager.open_options()
 
-
-func _on_resume_pressed() -> void:
-	get_tree().paused = false
-	pause_menu.visible = false
+func on_back_pressed() -> void:
+	StackManager.close_top()
