@@ -53,10 +53,12 @@ func destroy_station():
 func _on_missle_spawn_timer_timeout() -> void:
 	if is_destroyed:
 		return
+	if Globals.get_distance_to_player(self) > 512:
+		print("too far to shoot missile!")
+		return
 	print("shooting missle")
 	if missile_scene == null:
 		return
-
 	var missile = missile_scene.instantiate()
 	
 	missile.global_position = $MissileSpawnPoint.global_position
@@ -81,11 +83,13 @@ func _on_bullet_timer_timeout() -> void:
 				closest_weak = weak
 	
 	if closest_weak:
-		var bullet = bullet_scene.instantiate()
-			
-		bullet.global_position = closest_weak.global_position
-		bullet.axis = (Globals.player_position - bullet.global_position).normalized()
-		bullet.look_at(Globals.player_position)
-		
-		get_tree().current_scene.add_child(bullet)
+		if Globals.get_distance_to_player(closest_weak) <= 512:
+			var bullet = bullet_scene.instantiate()
+			bullet.global_position = closest_weak.global_position
+			bullet.axis = (Globals.player_position - bullet.global_position).normalized()
+			bullet.look_at(Globals.player_position)
+
+			get_tree().current_scene.add_child(bullet)
+		else:
+			print("weak too far from player")
 		

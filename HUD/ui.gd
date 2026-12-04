@@ -33,13 +33,12 @@ func resume_game():
 	get_tree().paused = false
 	hide()
 	
-func flash_job():
-	if $"Flash Job/AnimationPlayer".is_playing():
-		$"Flash Job/AnimationPlayer".stop()
-	$"Flash Job/AnimationPlayer".play("Flash Job")
+func screen_flash():
+	if $"ScreenFlash/AnimationPlayer".is_playing():
+		$"ScreenFlash/AnimationPlayer".stop()
+	$"ScreenFlash/AnimationPlayer".play("Screen Flash")
 
 func flash_warning():
-	
 	if !$"Warning Symbol/AnimationPlayer".is_playing():
 		$"Warning Symbol/HBoxContainer/TextureRect2".texture = warning_texture
 		$"Warning Symbol/HBoxContainer/Label".text = "WARNING"
