@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://d202r7kyol5ri"]
+
+[ext_resource type="PackedScene" uid="uid://syki6k0e6aac" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_TextBubble/text_bubble_base.tscn" id="1_1vtuu"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_aexyg"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="3_kbnmm"]
+[ext_resource type="PackedScene" uid="uid://d2it0xiap3gnt" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Textbubble/text_bubble_layer.tscn" id="4_don7n"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="5_ovh5f"]
+
+[sub_resource type="Resource" id="Resource_oyki4"]
+script = ExtResource("2_aexyg")
+scene = ExtResource("1_1vtuu")
+
+[sub_resource type="Resource" id="Resource_5oa8j"]
+script = ExtResource("2_aexyg")
+scene = ExtResource("3_kbnmm")
+
+[sub_resource type="Resource" id="Resource_assll"]
+script = ExtResource("2_aexyg")
+scene = ExtResource("4_don7n")
+
+[resource]
+script = ExtResource("5_ovh5f")
+name = "test_new"
+layer_list = Array[String](["10", "11"])
+layer_info = {
+"": SubResource("Resource_oyki4"),
+"10": SubResource("Resource_5oa8j"),
+"11": SubResource("Resource_assll")
+}
+metadata/_latest_layer = "11"
