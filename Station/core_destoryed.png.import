@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsojvn8mxdxxb"
-path="res://.godot/imported/core_destroyed.png-74622f897ed68c4c0e84be683ae7db0c.ctex"
+uid="uid://cjuptsin0r2cv"
+path="res://.godot/imported/core_destoryed.png-3b8f68f9afab5f2159de7ee5f21ad22c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Station/core_destroyed.png"
-dest_files=["res://.godot/imported/core_destroyed.png-74622f897ed68c4c0e84be683ae7db0c.ctex"]
+source_file="res://Station/core_destoryed.png"
+dest_files=["res://.godot/imported/core_destoryed.png-3b8f68f9afab5f2159de7ee5f21ad22c.ctex"]
 
 [params]
 

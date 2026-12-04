@@ -11,6 +11,7 @@ signal destroyed
 @export var score: int = 100
 
 var current_health: float
+signal damaged
 
 
 func is_destroyed() -> bool:
@@ -23,6 +24,8 @@ func _ready():
 
 
 func hit(damage: float):
+	if current_health > 0:
+		damaged.emit()
 	if is_destroyed():
 		return
 
@@ -47,3 +50,4 @@ func destroy_part():
 
 func get_sprite():
 	return $Sprite2D
+	

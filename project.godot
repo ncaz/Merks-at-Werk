@@ -22,6 +22,8 @@ CrtSettings="*uid://xskpfo66m6g5"
 HitAnim="*uid://dntfj5ncfimnu"
 AudioManager="*uid://c5m0ud0ew2e0j"
 Dialogic="*uid://ds2q0uclmolvu"
+StackManager="*uid://cw41a0236coix"
+flowerwall_crt="*uid://cc1fomjf362h5"
 
 [dialogic]
 
@@ -54,7 +56,7 @@ version_control/autoload_on_startup=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/flowerwall_crt/plugin.cfg")
 
 [global_group]
 

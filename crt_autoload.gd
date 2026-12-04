@@ -27,7 +27,6 @@ const DOWNSCALE := 3.0
 var enabled: bool = false
 var _crt: Node = null
 
-
 func _ready() -> void:
 	_crt = get_node_or_null("/root/flowerwall_crt")
 	if _crt == null:
@@ -36,6 +35,7 @@ func _ready() -> void:
 
 	_apply_params()
 	enabled = _load_saved_state()
+	await get_tree().process_frame
 	_apply_enabled_state(enabled)
 
 
@@ -56,7 +56,6 @@ func _apply_params() -> void:
 	_crt.BLURY_SHADER.set("shader_parameter/radius", BLURY_RADIUS)
 	_crt.current_scale = 1.0 / DOWNSCALE
 
-
 func _apply_enabled_state(value: bool) -> void:
 	_crt.is_enabled = value
 	if value:
@@ -68,7 +67,8 @@ func _apply_enabled_state(value: bool) -> void:
 		_crt.get_viewport().scaling_3d_scale = 1.0
 		for n in _crt.get_children():
 			n.visible = false
-
+			if n is CanvasItem:
+				n.hide()
 
 func _load_saved_state() -> bool:
 	var cfg := ConfigFile.new()
@@ -82,3 +82,14 @@ func _save_state(value: bool) -> void:
 	cfg.load(SAVE_PATH)
 	cfg.set_value("crt", "enabled", value)
 	cfg.save(SAVE_PATH)
+	
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		reset_crt()
+
+
+func reset_crt() -> void:
+	enabled = false
+	_save_state(false)
+	if _crt:
+		_apply_enabled_state(false)
