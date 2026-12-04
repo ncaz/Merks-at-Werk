@@ -32,6 +32,8 @@ var current_speed: float = 0.0
 
 @export_category("Scoring")
 @export var score: int = 50
+@export var money: int = 10
+
 
 var spinning_out: bool = false
 
@@ -90,6 +92,7 @@ func hit(damage=1):
 	health -= damage
 	if health <= 0:
 		Globals.score += score
+		Globals.dollars += money
 		drop_powerup()
 		explode()
 

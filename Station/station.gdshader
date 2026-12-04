@@ -2,7 +2,7 @@ shader_type canvas_item;
 
 uniform vec4 flash_color : source_color = vec4(1.0);
 uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
-uniform vec4 weak_color : source_color = vec4(1.0, 1.0, 0.1, 0.5);
+uniform vec4 weak_color : source_color = vec4(1.0, 0, 0.1, 0.1);
 uniform float weak_strength : hint_range(0.0, 1.0) = 0.0;
 uniform float pulse_speed = 4.0;
 
