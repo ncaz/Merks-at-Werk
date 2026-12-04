@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://mlj06lkmtvw2"]
 
 [ext_resource type="Script" uid="uid://cf87m5fgmd3tf" path="res://AirTurret/air_turret.gd" id="1_a1qjs"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_p6n10"]
-[ext_resource type="PackedScene" uid="uid://5jsy613n8yxi" path="res://Enemy/bullet_enemy.tscn" id="2_srtaf"]
+[ext_resource type="Texture2D" uid="uid://d228yiil02rsc" path="res://Station/weak.png" id="1_p6n10"]
+[ext_resource type="PackedScene" uid="uid://cy6qg71h1i78r" path="res://Station/station_bullet.tscn" id="2_srtaf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a1qjs"]
 size = Vector2(32, 32)
 
-[node name="AirTurret" type="CharacterBody2D" unique_id=1216083614 groups=["looping_entity"]]
+[node name="AirTurret" type="CharacterBody2D" unique_id=1216083614 groups=["enemies", "looping_entity"]]
+z_index = 1
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_a1qjs")
@@ -15,7 +16,7 @@ speed = 100
 bullet_scene = ExtResource("2_srtaf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=460500415]
-scale = Vector2(0.278, 0.25)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_p6n10")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525970869]
